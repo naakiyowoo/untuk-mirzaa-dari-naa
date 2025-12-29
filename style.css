@@ -1,0 +1,126 @@
+/* RESET DASAR */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Georgia", serif;
+  background: #777786;
+  color: #f1eff0;
+  display: flex;
+  justify-content: center;
+  align-items: center; /* Membuat Intro & Tombol tetap di tengah layar */
+  height: 100vh;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* INTRO & TOMBOL */
+.intro {
+  text-align: center;
+  font-size: 1.4rem;
+  margin-bottom: 30px;
+  padding: 0 20px;
+  transition: opacity 1s ease;
+}
+
+.btn {
+  padding: 12px 25px;
+  font-size: 1rem;
+  background: #f5eeef;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  color: #050202;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background: #d4a373;
+  color: white;
+}
+
+/* KONTAINER SURAT */
+.letter {
+  display: none; /* Muncul via JS */
+  opacity: 0;
+  background: #fdf6e3;
+  border-radius: 10px;
+  width: 90%;
+  max-width: 500px;
+  height: 80vh; /* Kotak surat tinggi agar muat banyak teks */
+  overflow-y: auto; /* Bisa di-scroll jika teks panjang */
+  position: relative;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  transition: opacity 2s ease;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* EFEK LUBANG KERTAS */
+.letter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 100%; /* Mengikuti tinggi konten teks */
+  background-image: radial-gradient(circle, #777786 6px, transparent 7px);
+  background-size: 40px 28px;
+  background-repeat: repeat-y;
+  background-position: center;
+  z-index: 10;
+  pointer-events: none;
+}
+
+/* AREA TEKS UTAMA */
+#typedText {
+  /* Garis-garis kertas */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 27px,
+    #d2d2d2 28px
+  );
+  /* Padding top diperkecil (10px) supaya teks mulai dari baris paling atas */
+  padding: 10px 20px 20px 60px; 
+  font-size: 1.1rem;
+  line-height: 28px; /* Harus sama dengan ukuran background-size garis */
+  font-family: "Courier New", monospace;
+  color: #333;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  min-height: 100%; /* Garis tetap ada walau teks masih dikit */
+}
+
+/* TANDA TANGAN / GAMBAR */
+.signature {
+  display: none; /* Muncul setelah typing selesai */
+  margin: 10px 20px 40px auto; /* Margin bottom besar agar bisa di-scroll ke paling bawah */
+  width: 150px;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  transform: rotate(-2deg);
+}
+
+/* KONTROL MUSIK */
+.music-control {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 100;
+}
+
+/* SCROLLBAR HALUS */
+.letter::-webkit-scrollbar {
+  width: 5px;
+}
+.letter::-webkit-scrollbar-thumb {
+  background: #d4a373;
+  border-radius: 10px;
+}
